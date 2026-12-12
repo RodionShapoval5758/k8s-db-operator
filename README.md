@@ -81,15 +81,11 @@ duplicates nobody knows about.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     user(["You, with kubectl"])
-    subgraph cluster["Kubernetes cluster (kind)"]
-        api["API server<br/>stores ManagedDatabase"]
-    end
-    subgraph machine["Your machine"]
-        ctl["Controller<br/>go run ./cmd"]
-        prov["Provisioning API<br/>Docker container, unreliable"]
-    end
+    api["<b>Kubernetes API server</b><br/>in the kind cluster<br/>stores each ManagedDatabase"]
+    ctl["<b>Controller</b><br/>runs on your machine"]
+    prov["<b>Provisioning API</b><br/>runs in Docker, unreliable"]
     user -->|"apply, get, delete"| api
     api -->|"change events"| ctl
     ctl -->|"finalizer and status"| api
